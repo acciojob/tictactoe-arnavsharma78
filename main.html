@@ -4,10 +4,125 @@
 
 <head>
 	<link rel="stylesheet" href="styles.css">
+	<style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-group input {
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    #submit {
+      padding: 10px 16px;
+      font-size: 1rem;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #submit:hover {
+      background-color: #444;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      min-height: 1.5em;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background-color: #fff;
+      border: 2px solid #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-transform: lowercase;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cell.winner {
+      background-color: #d4edda;
+    }
+  </style>
 </head>
 
 <body>
 	<!-- the entire body must be written by student -->
+	<div class="container">
+    <h1>Tic Tac Toe</h1>
+
+    <div id="setup-screen" class="input-group">
+      <input type="text" id="player-1" placeholder="Enter Player 1 name" />
+      <input type="text" id="player-2" placeholder="Enter Player 2 name" />
+      <button type="button" id="submit">Start Game</button>
+    </div>
+
+    <div id="game-screen" class="hidden">
+      <div class="message"></div>
+      <div class="board">
+        <div class="cell" id="1"></div>
+        <div class="cell" id="2"></div>
+        <div class="cell" id="3"></div>
+        <div class="cell" id="4"></div>
+        <div class="cell" id="5"></div>
+        <div class="cell" id="6"></div>
+        <div class="cell" id="7"></div>
+        <div class="cell" id="8"></div>
+        <div class="cell" id="9"></div>
+      </div>
+    </div>
+  </div>
     <script type="text/javascript" src="./script.js">
 </script>
 
